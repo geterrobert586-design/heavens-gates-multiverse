@@ -92,9 +92,26 @@ export default function Characters() {
                     </div>
                   </div>
                 ) : (
-                  <div className="h-52 flex items-center justify-center bg-gradient-to-br from-secondary to-card border-b border-border/50">
-                    <RoleIcon className="w-12 h-12 text-primary/20" />
-                  </div>
+  <div className="h-52 flex flex-col items-center justify-center text-center bg-gradient-to-br from-secondary to-card border-b border-border/50 px-4">
+    <RoleIcon className="w-12 h-12 text-primary/20 mb-4" />
+
+    <h3 className="font-heading text-sm font-bold tracking-wide text-foreground">
+      {char.name}
+    </h3>
+
+    {char.alias && (
+      <p className="text-[11px] text-muted-foreground italic mt-1">
+        "{char.alias}"
+      </p>
+    )}
+
+    {char.faction && (
+      <p className="text-[10px] text-primary mt-2 font-heading tracking-wide uppercase">
+        {char.faction}
+      </p>
+    )}
+  </div>
+)}
                 )}
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
