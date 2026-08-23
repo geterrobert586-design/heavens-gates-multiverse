@@ -169,7 +169,7 @@ export default function Characters() {
                 className="group relative cursor-pointer rounded-sm bg-card border border-border/50 hover:border-primary/40 transition-all duration-200 overflow-hidden"
               >
                 {char.image_url ? (
-                  <div className="h-52 relative bg-background overflow-hidden border-b border-border/50">
+                  <div className="h-72 relative bg-background overflow-hidden border-b border-border/50">
                     <img
                       src={char.image_url}
                       alt={char.name}

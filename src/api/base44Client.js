@@ -89,7 +89,7 @@ const trilogyCharacters = [
     role: "ally",
     faction: "Parker Family / Heavens Gates Command Structure",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/makaila-hill-parker-clay.png",
     bio: "Barry Parker's partner, paper strategist, financial reader, and quiet power behind major moves.",
     backstory:
       "Makaila comes out of Eastover with country softness in her speech and iron underneath. She understands money trails, addresses, company structure, leverage, numbers, and silent observation. She sharpens Barry's operation with execution and repeatedly sees danger early enough to turn warning into structure.",
