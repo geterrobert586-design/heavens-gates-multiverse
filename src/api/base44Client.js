@@ -66,7 +66,7 @@ const trilogyCharacters = [
     role: "protagonist",
     faction: "Parker Family / Heavens Gates Music Group",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/barry-parker-clay.png",
     bio: "Founder, strategist, protector, and system builder at the center of the Heavens Gates movement.",
     backstory:
       "Barry Parker is born in Columbia, shaped by family memory, northern roads, prison consequence, Detroit discipline, and a lifelong study of power. He does not build Heavens Gates as a vanity label. He builds it as infrastructure, ownership law, cultural protection, and a living system.",
