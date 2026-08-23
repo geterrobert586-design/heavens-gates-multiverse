@@ -87,7 +87,55 @@ export default function Home() {
     />
   </div>
   <div className="space-y-4">
-    <p className="font-heading text-[10px] tracking-[0.35em] text-primary uppercase">The Multiverse Build</p>
+    <p className="font-heading text-[10px] tracking-[0.4em] text-primary/80 uppercase mb-4">
+  The Front Gate
+</p>
+
+<h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-none mb-2">
+  <span className="text-foreground">HEAVENS GATES</span>
+</h1>
+
+<h2 className="font-heading text-lg sm:text-xl md:text-2xl font-light tracking-[0.15em] text-primary mb-6">
+  MULTIVERSE
+</h2>
+
+<p className="font-prose text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed italic">
+  A living archive of books, music, characters, doctrine, ownership, and legacy.
+  Enter the Chronicle, study the players, follow the timeline, and witness the empire
+  being built from the inside out.
+</p>
+
+<div className="flex flex-col sm:flex-row gap-3 justify-center">
+  <Link to="/books">
+    <motion.button
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="px-8 py-3 bg-primary text-primary-foreground font-heading text-xs tracking-widest rounded-sm hover:bg-gold-light transition-colors"
+    >
+      ENTER THE BOOK LIBRARY
+    </motion.button>
+  </Link>
+
+  <Link to="/chronicle">
+    <motion.button
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="px-8 py-3 border border-primary/30 text-primary font-heading text-xs tracking-widest rounded-sm hover:bg-primary/5 transition-colors"
+    >
+      READ THE CHRONICLE
+    </motion.button>
+  </Link>
+
+  <Link to="/characters">
+    <motion.button
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="px-8 py-3 border border-primary/30 text-primary font-heading text-xs tracking-widest rounded-sm hover:bg-primary/5 transition-colors"
+    >
+      MEET THE PLAYERS
+    </motion.button>
+  </Link>
+</div>
     <h3 className="font-heading text-2xl md:text-3xl font-black leading-tight text-foreground">
       Books. Music. Characters. Doctrine. One Digital Universe.
     </h3>
