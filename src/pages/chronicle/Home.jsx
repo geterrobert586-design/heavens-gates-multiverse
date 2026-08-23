@@ -77,8 +77,8 @@ export default function Home() {
         </motion.div>
       </section>
 
-{/* Multiverse Launch Poster */}
-<section className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 items-center rounded-sm border border-primary/20 bg-card/40 p-4 md:p-6 overflow-hidden gold-glow">
+{/* Multiverse Property Map */}
+<section className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 items-center rounded-sm border border-primary/20 bg-card/50 p-4 md:p-6 overflow-hidden gold-glow">
   <div className="relative rounded-sm overflow-hidden border border-primary/20 bg-background">
     <img
       src="/assets/heavens-gates-launch-poster.png"
@@ -86,65 +86,60 @@ export default function Home() {
       className="w-full h-full object-cover"
     />
   </div>
-  <div className="space-y-4">
-    <p className="font-heading text-[10px] tracking-[0.4em] text-primary/80 uppercase mb-4">
-  The Front Gate
-</p>
 
-<h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-none mb-2">
-  <span className="text-foreground">HEAVENS GATES</span>
-</h1>
+  <div className="space-y-5">
+    <div>
+      <p className="font-heading text-[10px] tracking-[0.35em] text-primary uppercase mb-3">
+        The Property Map
+      </p>
 
-<h2 className="font-heading text-lg sm:text-xl md:text-2xl font-light tracking-[0.15em] text-primary mb-6">
-  MULTIVERSE
-</h2>
+      <h3 className="font-heading text-2xl md:text-4xl font-black leading-tight text-foreground">
+        One Universe. Multiple Doors. One Ownership Structure.
+      </h3>
 
-<p className="font-prose text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed italic">
-  A living archive of books, music, characters, doctrine, ownership, and legacy.
-  Enter the Chronicle, study the players, follow the timeline, and witness the empire
-  being built from the inside out.
-</p>
+      <p className="font-prose text-lg text-muted-foreground leading-relaxed mt-4">
+        Heavens Gates is more than a story page. It is a digital property built around
+        books, music, characters, doctrine, ownership lessons, and legacy infrastructure.
+        Every section is a room in the house. Every room points back to the empire.
+      </p>
+    </div>
 
-<div className="flex flex-col sm:flex-row gap-3 justify-center">
-  <Link to="/books">
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className="px-8 py-3 bg-primary text-primary-foreground font-heading text-xs tracking-widest rounded-sm hover:bg-gold-light transition-colors"
-    >
-      ENTER THE BOOK LIBRARY
-    </motion.button>
-  </Link>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {[
+        { label: "Books", text: "The written foundation of the saga.", to: "/books", icon: BookOpen },
+        { label: "Characters", text: "The players, protectors, builders, and threats.", to: "/characters", icon: Users },
+        { label: "Soundtrack", text: "The frequency behind the world.", to: "/soundtrack", icon: Music2 },
+        { label: "Empire", text: "The structure behind the movement.", to: "/empire", icon: Shield },
+      ].map((item) => (
+        <Link
+          key={item.label}
+          to={item.to}
+          className="group rounded-sm border border-primary/20 bg-background/70 p-4 hover:bg-primary/5 hover:border-primary/40 transition-all"
+        >
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <item.icon className="w-4 h-4 text-primary" />
+            </div>
 
-  <Link to="/chronicle">
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className="px-8 py-3 border border-primary/30 text-primary font-heading text-xs tracking-widest rounded-sm hover:bg-primary/5 transition-colors"
-    >
-      READ THE CHRONICLE
-    </motion.button>
-  </Link>
+            <div>
+              <p className="font-heading text-[10px] tracking-widest text-primary uppercase mb-1">
+                {item.label}
+              </p>
+              <p className="font-prose text-sm text-muted-foreground leading-relaxed">
+                {item.text}
+              </p>
+            </div>
+          </div>
+        </Link>
+      ))}
+    </div>
 
-  <Link to="/characters">
-    <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      className="px-8 py-3 border border-primary/30 text-primary font-heading text-xs tracking-widest rounded-sm hover:bg-primary/5 transition-colors"
-    >
-      MEET THE PLAYERS
-    </motion.button>
-  </Link>
-</div>
-    <h3 className="font-heading text-2xl md:text-3xl font-black leading-tight text-foreground">
-      Books. Music. Characters. Doctrine. One Digital Universe.
-    </h3>
-    <p className="font-prose text-lg text-muted-foreground leading-relaxed">
-      This is where the Chronicle expands from written story into a living software universe — a place to explore the books, meet the players, follow the soundtrack, unlock hidden lore, and build the empire layer by layer.
-    </p>
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2 pt-1">
       {["Books", "Music", "Characters", "Doctrine", "Ownership", "Legacy"].map((tag) => (
-        <span key={tag} className="px-3 py-1 rounded-sm border border-primary/20 bg-primary/5 font-heading text-[10px] tracking-widest text-primary uppercase">
+        <span
+          key={tag}
+          className="px-3 py-1 rounded-sm border border-primary/20 bg-primary/5 font-heading text-[10px] tracking-widest text-primary uppercase"
+        >
           {tag}
         </span>
       ))}
