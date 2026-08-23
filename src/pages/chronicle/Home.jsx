@@ -4,12 +4,13 @@ import { Link } from "react-router-dom";
 import { BookOpen, Users, Clock, Eye, Music2, ArrowRight, Shield, Star } from "lucide-react";
 
 const quickLinks = [
-  { to: "/chronicle", label: "Read the Chronicle", icon: BookOpen, desc: "Begin your journey" },
+  { to: "/books", label: "Book Library", icon: BookOpen, desc: "Enter the trilogy" },
+  { to: "/chronicle", label: "Read the Chronicle", icon: BookOpen, desc: "Follow the main story" },
   { to: "/characters", label: "Character Vault", icon: Users, desc: "Meet the players" },
   { to: "/timeline", label: "Timeline", icon: Clock, desc: "Trace the empire's rise" },
-  { to: "/lore", label: "Hidden Lore", icon: Eye, desc: "Uncover the truth" },
+  { to: "/lore", label: "Hidden Lore", icon: Eye, desc: "Uncover the deeper code" },
   { to: "/soundtrack", label: "Soundtrack", icon: Music2, desc: "Feel the frequency" },
-  { to: "/empire", label: "The Empire", icon: Shield, desc: "Know the structure" },
+  { to: "/empire", label: "The Empire", icon: Shield, desc: "Study the structure" },
 ];
 
 const doctrines = [
