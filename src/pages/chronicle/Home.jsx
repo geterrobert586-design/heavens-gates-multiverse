@@ -141,20 +141,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Columbia Animated Image */}
-      <section className="relative overflow-hidden rounded-sm border border-primary/20">
-        <img
-          src="https://media.base44.com/images/public/6a0b535f618d6770d1a21b30/1dbdfc360_generated_image.png"
-          alt="Columbia, South Carolina — The PJs animation style aerial view"
-          className="w-full h-64 md:h-80 object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6">
-          <p className="font-heading text-[9px] tracking-[0.3em] text-primary/60 uppercase mb-1">The City</p>
-          <p className="font-prose text-sm italic text-muted-foreground">Columbia, South Carolina — where the empire began.</p>
-        </div>
-      </section>
+      {/* Columbia / Empire Origin */}
+<section className="relative overflow-hidden rounded-sm border border-primary/20 bg-card/50 p-6 md:p-8 gold-glow">
+  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-crimson/10" />
 
+  <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6 items-center">
+    <div className="space-y-3">
+      <p className="font-heading text-[10px] tracking-[0.35em] text-primary uppercase">
+        The Origin Point
+      </p>
+
+      <h3 className="font-heading text-2xl md:text-4xl font-black leading-tight text-foreground">
+        Columbia, South Carolina
+      </h3>
+
+      <p className="font-prose text-lg text-muted-foreground leading-relaxed">
+        The Heavens Gates Multiverse begins where street memory, family legacy,
+        music, pressure, and ownership collide. Columbia is not just the setting.
+        It is the first gate.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {[
+        { label: "Street Memory", text: "The lived code behind the story." },
+        { label: "Legacy Pressure", text: "The force that shapes the empire." },
+        { label: "Ownership War", text: "The fight to control the structure." },
+      ].map((item) => (
+        <div key={item.label} className="rounded-sm border border-primary/20 bg-background/70 p-4">
+          <p className="font-heading text-[10px] tracking-widest text-primary uppercase mb-2">
+            {item.label}
+          </p>
+          <p className="font-prose text-sm text-muted-foreground leading-relaxed">
+            {item.text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
       {/* About strip */}
       <section className="border-t border-border/50 pt-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
