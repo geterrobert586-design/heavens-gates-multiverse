@@ -55,6 +55,38 @@ const statusColors = {
   unknown: "bg-yellow-500/20 text-yellow-400",
   legacy: "bg-purple-500/20 text-purple-400",
 };
+const characterOrder = [
+  "char-barry-parker",
+  "char-makaila-hill-parker",
+  "char-lil-gangsta",
+  "char-sarah-rae",
+  "char-asad-jones",
+  "char-jamila-parker",
+  "char-freek-setter",
+  "char-slim-mac",
+  "char-rick-jefferson",
+  "char-daniel-lemsky",
+  "char-benjamin-lemsky",
+  "char-alfred-wilson",
+  "char-joann-parker",
+  "char-solomon-gray",
+  "char-jimmy",
+];
+
+const characterOrderMap = Object.fromEntries(
+  characterOrder.map((id, index) => [id, index])
+);
+
+function sortCharactersByVaultOrder(characters) {
+  return [...characters].sort((a, b) => {
+    const aOrder = characterOrderMap[a.id] ?? 999;
+    const bOrder = characterOrderMap[b.id] ?? 999;
+
+    if (aOrder !== bOrder) return aOrder - bOrder;
+
+    return (a.name || "").localeCompare(b.name || "");
+  });
+}
 
 export default function Characters() {
   const [selected, setSelected] = useState(null);
@@ -81,10 +113,9 @@ export default function Characters() {
       setSelected(null);
     },
   });
-
-  const filtered =
-    filter === "all" ? chars : chars.filter((c) => c.role === filter);
-
+const filtered = sortCharactersByVaultOrder(
+  filter === "all" ? chars : chars.filter((c) => c.role === filter)
+);
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
   }, []);
