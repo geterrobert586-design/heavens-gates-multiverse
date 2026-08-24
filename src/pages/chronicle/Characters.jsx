@@ -55,6 +55,7 @@ const statusColors = {
   unknown: "bg-yellow-500/20 text-yellow-400",
   legacy: "bg-purple-500/20 text-purple-400",
 };
+
 const characterOrder = [
   "char-barry-parker",
   "char-makaila-hill-parker",
@@ -113,9 +114,11 @@ export default function Characters() {
       setSelected(null);
     },
   });
-const filtered = sortCharactersByVaultOrder(
-  filter === "all" ? chars : chars.filter((c) => c.role === filter)
-);
+
+  const filtered = sortCharactersByVaultOrder(
+    filter === "all" ? chars : chars.filter((c) => c.role === filter)
+  );
+
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
   }, []);
@@ -228,7 +231,7 @@ const filtered = sortCharactersByVaultOrder(
                     </div>
                   </div>
                 ) : (
-                  <div className="h-52 flex flex-col items-center justify-center text-center bg-gradient-to-br from-secondary to-card border-b border-border/50 px-4">
+                  <div className="h-72 flex flex-col items-center justify-center text-center bg-gradient-to-br from-secondary to-card border-b border-border/50 px-4">
                     <RoleIcon className="w-12 h-12 text-primary/20 mb-4" />
 
                     <h3 className="font-heading text-sm font-bold tracking-wide text-foreground">
@@ -540,6 +543,7 @@ function CharacterDialog({ open, onOpenChange, editChar, onSuccess }) {
                 <SelectTrigger className="mt-1 bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
+
                 <SelectContent>
                   {["protagonist", "antagonist", "ally", "neutral", "legacy"].map(
                     (r) => (
@@ -561,6 +565,7 @@ function CharacterDialog({ open, onOpenChange, editChar, onSuccess }) {
                 <SelectTrigger className="mt-1 bg-secondary border-border">
                   <SelectValue />
                 </SelectTrigger>
+
                 <SelectContent>
                   {["active", "deceased", "unknown", "legacy"].map((r) => (
                     <SelectItem key={r} value={r}>
