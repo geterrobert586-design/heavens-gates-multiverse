@@ -109,7 +109,7 @@ const trilogyCharacters = [
     role: "ally",
     faction: "Heavens Gates Music Group",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/lil-gangsta-clay.png",
     bio: "Artist, raw street force, and public symbol of danger redirected into structure.",
     backstory:
       "Lil Gangsta enters the Heavens Gates world as a young man with too much fire and not enough forge. Barry recognizes both the danger and the gift in him. Under structure, Gangsta becomes more than a feared street name. He becomes proof that raw force can be redirected into music, discipline, and legacy.",
