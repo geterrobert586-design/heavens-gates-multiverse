@@ -129,7 +129,7 @@ const trilogyCharacters = [
     role: "ally",
     faction: "Heavens Gates Music Group",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/sarah-rae-clay.png",
     bio: "Vocalist and old-soul presence whose voice gives Heavens Gates emotional memory and spiritual gravity.",
     backstory:
       "Sarah Rae is overlooked by Slim Mac because her voice does not fit the cheap market pattern he knows how to sell. Barry hears the deeper thing in her immediately. She becomes proof that ancestral voice still has a place in the future and that the Heavens Gates sound is not just pressure, but memory, pain, beauty, and healing.",
@@ -149,7 +149,7 @@ const trilogyCharacters = [
     role: "ally",
     faction: "Inner Circle / Heavens Gates Engineering",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/asad-jones-clay.png",
     bio: "Chief engineer, technical builder, and hidden center of the Heavens Gates day-to-day system.",
     backstory:
       "Asad is discovered by Barry after fixing a failed soundboard when the paid man could not do it. He becomes chief audio and music engineer while still young, then grows into the nervous system of the operation. He holds rooms together, trains engineers, protects the rawness in the sound, and keeps the engine honest.",
@@ -169,7 +169,7 @@ const trilogyCharacters = [
     role: "legacy",
     faction: "Next Generation / Parker Family",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/jamila-parker-clay.png",
     bio: "Barry Parker's daughter and next-generation legacy line of the Parker family.",
     backstory:
       "By Book Three, Jamila is around eighteen or nineteen, studious, athletic, soft-looking but serious underneath. She studies systems, financial administration, and the way companies hold after applause leaves. Her attention to Asad begins through a career project, but it signals something deeper in the bloodline and the future structure of Heavens Gates.",
@@ -188,7 +188,7 @@ const trilogyCharacters = [
     role: "ally",
     faction: "Heavens Gates Production / Inner Current",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/freek-setter-clay.png",
     bio: "Producer whose sound expands the Heavens Gates atmosphere into a wider southern spell.",
     backstory:
       "Freek Setter comes from Gadsden with a sound that bends the room before people fully know his name. His production carries low bass, hypnotic space, haunting piano, country-rooted atmosphere, and a deeper southern pulse. He becomes part of the inner current defining what Heavens Gates feels like when it enters a speaker.",
@@ -202,26 +202,100 @@ const trilogyCharacters = [
     ],
   },
   {
-    id: "char-slim-mac",
-    name: "Slim Mac",
-    alias: "The Crooked Door",
-    role: "antagonist",
-    faction: "Local Record Company / Lemsky Universal Weapon",
-    status: "active",
-    image_url: "",
-    bio: "Crooked local label head who exploits artists, loses ground to Heavens Gates, and later returns as a purchased enemy.",
-    backstory:
-      "Slim Mac owns money, a studio, local influence, and a crooked door artists are pressured to pass through. He loves shine more than sound and makes exploitation look like opportunity. After losing artists and power to Barry's structure, he collapses, is taken down, and later returns through a larger machine that funds him as a weapon.",
-    quote: "Access ain't ownership.",
-    skills: ["Manipulation", "Local Influence", "Exploitation", "Street Pressure", "Narrative Theater"],
-    relationships: [
-      { character_name: "Barry Parker", relation: "Rival / Structural opposite", nature: "antagonist" },
-      { character_name: "Lil Gangsta", relation: "Former claim / Target", nature: "antagonist" },
-      { character_name: "Sarah Rae", relation: "Former exploited artist", nature: "antagonist" },
-      { character_name: "Hector Guzman", relation: "Distributor / Plug", nature: "antagonist" },
-      { character_name: "Daniel Lemsky", relation: "Purchased by larger machine", nature: "antagonist" },
-    ],
-  },
+  id: "char-slim-mac",
+  name: "Slim Mac",
+  alias: "The Crooked Door",
+  role: "antagonist",
+  faction: "Local Record Company / Lemsky Universal Weapon",
+  status: "active",
+  image_url: "/images/ClayMation_HG_Characters/slim-mac-clay.png",
+  bio: "Crooked local label head who exploits artists, loses ground to Heavens Gates, and later returns as a purchased enemy.",
+  backstory:
+    "Slim Mac owns money, a studio, local influence, and a crooked door artists are pressured to pass through. He loves shine more than sound and makes exploitation look like opportunity. After losing artists and power to Barry's structure, he collapses, is taken down, and later returns through a larger machine that funds him as a weapon.",
+  quote: "Access ain't ownership.",
+  skills: [
+    "Manipulation",
+    "Local Influence",
+    "Exploitation",
+    "Street Pressure",
+    "Narrative Theater",
+  ],
+  relationships: [
+    {
+      character_name: "Barry Parker",
+      relation: "Rival / Structural opposite",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Lil Gangsta",
+      relation: "Former claim / Target",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Sarah Rae",
+      relation: "Former exploited artist",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Hector Guzman",
+      relation: "Distributor / Plug",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Daniel Lemsky",
+      relation: "Purchased by larger machine",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Agent Rick Jefferson",
+      relation: "Compromised law-side connection",
+      nature: "antagonist",
+    },
+  ],
+},
+{
+  id: "char-rick-jefferson",
+  name: "Agent Rick Jefferson",
+  alias: "The Compromised Badge",
+  role: "antagonist",
+  faction: "State / Narcotics Pressure",
+  status: "active",
+  image_url: "/images/ClayMation_HG_Characters/rick-jefferson-clay.png",
+  bio: "Compromised law figure whose badge sits too close to Slim Mac and the street-business machinery around him.",
+  backstory:
+    "Agent Rick Jefferson represents the law-pressure lane of the Heavens Gates conflict. He is not street loud. He is official, controlled, and dangerous because paperwork, surveillance, charges, and selective attention can become weapons. Makaila begins noticing the pattern around Slim Mac and Rick Jefferson, turning suspicion into a folder and eventually into structure.",
+  quote: "Some men do not need to break the law when they can bend the room around it.",
+  skills: [
+    "Investigation",
+    "Surveillance",
+    "Case Pressure",
+    "Narcotics Enforcement",
+    "Paperwork Leverage",
+    "Quiet Corruption",
+  ],
+  relationships: [
+    {
+      character_name: "Slim Mac",
+      relation: "Compromised connection",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Makaila Hill Parker",
+      relation: "Observed by / Investigated through pattern",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Barry Parker",
+      relation: "State-side pressure point",
+      nature: "antagonist",
+    },
+    {
+      character_name: "Lil Gangsta",
+      relation: "Arrest-pressure atmosphere",
+      nature: "antagonist",
+    },
+  ],
+},
   {
     id: "char-daniel-lemsky",
     name: "Daniel Lemsky",
@@ -229,7 +303,7 @@ const trilogyCharacters = [
     role: "antagonist",
     faction: "Lemsky Universal",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/daniel-lemsky-clay.png",
     bio: "Major industry power who wants to capture the flow, narrative, and future direction of Heavens Gates.",
     backstory:
       "Daniel Lemsky studies Heavens Gates because it is independent, consistent, and building without permission. When Barry refuses his capture offer, Daniel pivots. He places Slim Mac back in motion, funds noise, surrounds the system, and turns the conflict into a larger war over culture, distribution, narrative, and control.",
@@ -249,7 +323,7 @@ const trilogyCharacters = [
     role: "neutral",
     faction: "Dignified Distribution",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/benjamin-lemsky-clay.png",
     bio: "Distribution executive who respects Heavens Gates as architecture, not noise, while still controlling the road.",
     backstory:
       "Benjamin Lemsky builds Dignified Distribution around roads, shelves, channels, backend discipline, and retail rhythm. He is fairer than Daniel, but not innocent. His deal lets Heavens Gates keep masters and royalties, while he keeps sole distribution. He becomes a serious partner and a reminder that even a fair road owned by another man is still a vulnerability.",
@@ -268,7 +342,7 @@ const trilogyCharacters = [
     role: "antagonist",
     faction: "Political / Prison Economy Power",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/alfred-wilson-clay.png",
     bio: "Higher-tier power figure tied to violence, policy leverage, future prison development, and profit from social collapse.",
     backstory:
       "Alfred Wilson sits in expensive rooms where public concern and private profit meet. He understands violence as future dependency, policy leverage, prison opportunity, and system feeding. He represents a deeper tier of command beyond ordinary racial or local maps of power.",
@@ -287,7 +361,7 @@ const trilogyCharacters = [
     role: "legacy",
     faction: "Parker Family / Blood Memory",
     status: "active",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/joann-parker-clay.png",
     bio: "Barry Parker's mother and the one who brings the bloodline truth forward in Book Three.",
     backstory:
       "JoAnn Parker visits Barry in prison and gives him the old cloth-wrapped book connected to his father, Solomon Gray. She tells Barry he is not ordinary and names the burden, debt, blood memory, and ancestral accounting that deepens his story beyond music and business.",
@@ -306,7 +380,7 @@ const trilogyCharacters = [
     role: "legacy",
     faction: "Parker Bloodline / Blood Memory",
     status: "unknown",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/solomon-gray-clay.png",
     bio: "Barry Parker's father, connected to blood memory, disappearance, and the hidden truth of the bloodline.",
     backstory:
       "Solomon Gray is not dead in the way Barry was told. His mystery sits under the bloodline story, and his shadow presses closer through dreams, memory, and the old book JoAnn gives Barry. He represents the hidden father-line and the unfinished truth behind Barry's awakening.",
@@ -325,7 +399,7 @@ const trilogyCharacters = [
     role: "legacy",
     faction: "Ancestral Root / Blood Memory",
     status: "legacy",
-    image_url: "",
+    image_url: "/images/ClayMation_HG_Characters/jimmy-clay.png",
     bio: "Ancestral figure who appears in Barry's dreams as blood memory begins moving through him.",
     backstory:
       "Jimmy does not appear as a soft blessing. He appears as pressure with a pulse. In Barry's dreams he speaks from a place older than stress, teaching that memory does not only belong to the head, but to blood, burden, and what moves before language can explain it.",
