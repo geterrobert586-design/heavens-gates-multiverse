@@ -16,6 +16,7 @@ const navItems = [
   { path: "/timeline", label: "Timeline", icon: Clock, color: "text-primary" },
   { path: "/locations", label: "Columbia Archive", icon: MapPin, color: "text-emerald-400" },
   { path: "/soundtrack", label: "Soundtrack", icon: Music2, color: "text-primary" },
+  { path: "/scene-command", label: "Scene Command Engine", icon: Clapperboard, color: "text-primary" },
   { path: "/lore", label: "Hidden Lore", icon: Eye, color: "text-red-400" },
   { path: "/notes", label: "Reader Notes", icon: StickyNote, color: "text-primary" },
   { path: "/community", label: "Fan Theories", icon: MessageSquare, color: "text-primary" },

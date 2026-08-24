@@ -15,6 +15,7 @@ import Empire from './pages/chronicle/Empire';
 import Timeline from './pages/chronicle/Timeline';
 import Locations from './pages/chronicle/Locations';
 import Soundtrack from './pages/chronicle/Soundtrack';
+import SceneCommand from './pages/chronicle/SceneCommand';
 import HiddenLore from './pages/chronicle/HiddenLore';
 import ReaderNotes from './pages/chronicle/ReaderNotes';
 import Community from './pages/chronicle/Community';
@@ -63,6 +64,7 @@ const AuthenticatedApp = () => {
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/soundtrack" element={<Soundtrack />} />
+        <Route path="/scene-command" element={<SceneCommand />} />
         <Route path="/lore" element={<HiddenLore />} />
         <Route path="/notes" element={<ReaderNotes />} />
         <Route path="/community" element={<Community />} />
