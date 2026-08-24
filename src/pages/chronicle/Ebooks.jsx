@@ -1,256 +1,377 @@
-import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Book, Download, ShoppingCart, CheckCircle, Lock, Package, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  BookOpen,
+  ChevronRight,
+  Download,
+  Film,
+  Library,
+  Music2,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { base44 } from "@/api/base44Client";
 import SectionHeader from "../../components/shared/SectionHeader";
-import LockedOverlay from "../../components/shared/LockedOverlay";
+
+const bookFallbacks = {
+  1: {
+    gate: "The Origin Gate",
+    hook:
+      "The foundation of Barry Parker, Heavens Gates, the city pressure, the artists, and the first movement of the empire.",
+    theme: "origin, pressure, music, ownership",
+  },
+  2: {
+    gate: "The Rising Gate",
+    hook:
+      "The world expands, the machine notices, and Heavens Gates begins moving beyond survival into structure.",
+    theme: "expansion, distribution, industry pressure",
+  },
+  3: {
+    gate: "The Blood Gate",
+    hook:
+      "Blood memory, hidden truth, family legacy, and the deeper spiritual pressure beneath the empire.",
+    theme: "legacy, bloodline, revelation, war",
+  },
+};
+
+const gatewayStats = [
+  { label: "Core Saga", value: "3 Books" },
+  { label: "Main Gate", value: "Book One" },
+  { label: "Spoiler Rule", value: "Protected" },
+  { label: "Universe", value: "Active" },
+];
+
+const pathwayCards = [
+  {
+    title: "Character Vault",
+    text:
+      "Meet the builders, artists, threats, and legacy carriers moving through the Heavens Gates universe.",
+    icon: Users,
+    to: "/characters",
+  },
+  {
+    title: "Trailer Room",
+    text:
+      "Watch no-spoiler cinematic teasers designed to open the world without giving away the books.",
+    icon: Film,
+    to: "/promos",
+  },
+  {
+    title: "Soundtrack",
+    text:
+      "Enter the music lane behind the world: artists, producers, sessions, and book-connected records.",
+    icon: Music2,
+    to: "/soundtrack",
+  },
+];
 
 export default function Ebooks() {
-  const [user, setUser] = useState(null);
-  const [purchasedBooks, setPurchasedBooks] = useState([]);
-
-  const { data: books = [] } = useQuery({ 
-    queryKey: ["ebooks"], 
+  const { data: books = [] } = useQuery({
+    queryKey: ["ebooks"],
     queryFn: () => base44.entities.Book.list(),
+    staleTime: 0,
+    cacheTime: 0,
+    refetchOnMount: "always",
   });
 
-  const publishedBooks = books.filter(b => b.is_published).sort((a, b) => a.book_number - b.book_number);
+  const trilogyBooks = useMemo(() => {
+    return [...books]
+      .filter((book) => book.is_published !== false)
+      .sort((a, b) => (a.book_number || 999) - (b.book_number || 999));
+  }, [books]);
 
-  useEffect(() => {
-    base44.auth.me().then(async (u) => {
-      setUser(u);
-      if (u) {
-        try {
-          const purchases = await base44.entities.BookPurchase.filter({ owner_email: u.email });
-          setPurchasedBooks(purchases);
-        } catch (err) {
-          console.error('Failed to fetch purchases:', err);
-        }
-      }
-    }).catch(() => setUser(null));
-  }, []);
-
-  const purchasedBookIds = purchasedBooks.map(p => p.book_id);
-
-  const handlePurchase = async (book) => {
-    try {
-      // Check if running in iframe
-      if (window.self !== window.top) {
-        alert('Checkout only works in the published app, not within an iframe. Please open in a new window.');
-        return;
-      }
-
-      const response = await base44.functions.invoke('createEbookCheckout', {
-        bookId: book.id,
-        bookTitle: book.title,
-        ebookFormat: book.ebook_format || 'pdf',
-        price: book.ebook_price,
-      });
-
-      if (response.data?.url) {
-        window.location.href = response.data.url;
-      }
-    } catch (error) {
-      console.error('Checkout error:', error);
-      alert('Failed to start checkout. Please try again.');
-    }
-  };
-
-  const handleBundlePurchase = async () => {
-    try {
-      // Check if running in iframe
-      if (window.self !== window.top) {
-        alert('Checkout only works in the published app, not within an iframe. Please open in a new window.');
-        return;
-      }
-
-      const bundleBooks = publishedBooks.slice(0, 3);
-      const bookIds = bundleBooks.map(b => b.id);
-
-      const response = await base44.functions.invoke('createEbookBundleCheckout', {
-        bookIds,
-        totalPrice: 25.00,
-      });
-
-      if (response.data?.url) {
-        window.location.href = response.data.url;
-      }
-    } catch (error) {
-      console.error('Bundle checkout error:', error);
-      alert('Failed to start bundle checkout. Please try again.');
-    }
-  };
-
-  const handleDownload = (purchase) => {
-    window.open(purchase.ebook_file_url, '_blank');
-  };
+  const firstBook = trilogyBooks[0];
 
   return (
     <div className="space-y-8 pb-12">
-      <SectionHeader 
-        eyebrow="Welcome to" 
-        title="Anu Narrative" 
-        subtitle="A New Narrative - The Heavens Gates saga in digital form. Immerse yourself in the chronicles." 
+      <SectionHeader
+        eyebrow="Book Library"
+        title="The Heavens Gates Trilogy"
+        subtitle="The books are the heart of the Multiverse. The promos open the door, but the written story carries the full weight."
       />
 
-      {/* Bundle Deal Banner */}
-      {publishedBooks.length >= 3 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative rounded-sm bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 border-2 border-primary/40 p-6 overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-sm bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <Package className="w-8 h-8 text-primary-foreground" />
-              </div>
-              <div>
-                <h3 className="font-heading text-xl font-bold text-foreground flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-primary" />
-                  Complete Trilogy Bundle
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1">Get all three books and save 40%</p>
-              </div>
+      <section className="rounded-sm border border-border/50 bg-card overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="p-6 md:p-8 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-sm border border-primary/30 bg-primary/10 px-3 py-1">
+              <Library className="w-4 h-4 text-primary" />
+              <span className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary">
+                Main Story Gateway
+              </span>
             </div>
-            <div className="flex items-center gap-6">
-              <div className="text-center">
-                <p className="text-xs text-muted-foreground line-through">$30.00</p>
-                <p className="font-heading text-3xl font-bold text-primary">$25.00</p>
-              </div>
-              <Button 
-                size="lg" 
-                onClick={handleBundlePurchase}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-heading"
+
+            <div>
+              <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight">
+                The videos are the smoke.
+                <span className="block text-primary">
+                  The books are the fire.
+                </span>
+              </h2>
+
+              <p className="text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+                Enter the written foundation of the Heavens Gates Multiverse.
+                Each book opens another layer of the empire: the music, the
+                pressure, the bloodline, the ownership war, and the people
+                standing inside it.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {firstBook?.ebook_file_url ? (
+                <a
+                  href={firstBook.ebook_file_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Start with Book One
+                </a>
+              ) : (
+                <Link
+                  to="#book-grid"
+                  className="inline-flex items-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  Start with Book One
+                </Link>
+              )}
+
+              <Link
+                to="/promos"
+                className="inline-flex items-center gap-2 rounded-sm border border-border bg-secondary px-4 py-2 text-xs font-heading uppercase tracking-wide text-foreground hover:border-primary/40 transition-colors"
               >
-                Buy Bundle
-              </Button>
+                <Film className="w-4 h-4" />
+                Watch Trailer Room
+              </Link>
             </div>
           </div>
-        </motion.div>
-      )}
 
-      {publishedBooks.length === 0 ? (
-        <div className="text-center py-16 text-muted-foreground">
-          <Book className="w-12 h-12 mx-auto mb-4 opacity-20" />
-          <p className="font-heading text-xs tracking-widest uppercase">The library awaits...</p>
+          <div className="bg-gradient-to-br from-primary/15 via-secondary to-background p-6 md:p-8 border-t lg:border-t-0 lg:border-l border-border/50">
+            <div className="grid grid-cols-2 gap-3">
+              {gatewayStats.map((stat) => (
+                <StatBox key={stat.label} label={stat.label} value={stat.value} />
+              ))}
+            </div>
+
+            <div className="mt-4 rounded-sm border border-primary/30 bg-primary/10 p-4">
+              <p className="font-heading text-[10px] tracking-widest uppercase text-primary">
+                Reading Rule
+              </p>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                Start with Book One. The Multiverse can be explored through the
+                characters, music, and trailers, but the full story begins in
+                the written archive.
+              </p>
+            </div>
+          </div>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {publishedBooks.map((book, i) => {
-            const isPurchased = purchasedBookIds.includes(book.id);
-            
-            return (
-              <motion.div 
-                key={book.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                onClick={() => !isPurchased && handlePurchase(book)}
-                className={`rounded-sm bg-card border border-border/50 overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all group ${!isPurchased ? 'cursor-pointer' : ''}`}
+      </section>
+
+      <section id="book-grid" className="space-y-4">
+        <div className="flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-primary" />
+          <h3 className="font-heading text-lg tracking-wide uppercase">
+            The Trilogy
+          </h3>
+        </div>
+
+        {trilogyBooks.length === 0 ? (
+          <div className="rounded-sm border border-border/50 bg-card p-10 text-center">
+            <BookOpen className="w-12 h-12 mx-auto mb-4 text-primary/30" />
+            <p className="font-heading text-xs tracking-widest uppercase text-muted-foreground">
+              No books found
+            </p>
+            <p className="text-sm text-muted-foreground mt-2">
+              The local archive did not return any published book records.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {trilogyBooks.map((book, index) => (
+              <BookGatewayCard key={book.id || book.title} book={book} index={index} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {pathwayCards.map((card, index) => (
+          <PathwayCard key={card.title} card={card} index={index} />
+        ))}
+      </section>
+
+      <section className="rounded-sm border border-border/50 bg-card p-5">
+        <div className="flex items-center gap-2 mb-3">
+          <ShieldCheck className="w-4 h-4 text-primary" />
+          <h3 className="font-heading text-lg tracking-wide uppercase">
+            No-Spoiler Promise
+          </h3>
+        </div>
+
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          The public pages introduce the world without exposing the full story.
+          The Character Vault, Trailer Room, Soundtrack, and Bloodline Map are
+          doorways. The complete movement lives in the books.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function BookGatewayCard({ book, index }) {
+  const fallback = bookFallbacks[book.book_number] || {
+    gate: "Archive Gate",
+    hook: book.synopsis || "A Heavens Gates archive entry.",
+    theme: "story, legacy, pressure",
+  };
+
+  const synopsis = book.synopsis || fallback.hook;
+  const price =
+    typeof book.ebook_price === "number" ? `$${book.ebook_price.toFixed(2)}` : "Digital";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.06 }}
+      className="rounded-sm border border-border/50 bg-card overflow-hidden group hover:border-primary/40 transition-all"
+    >
+      <div className="h-[420px] bg-background overflow-hidden border-b border-border/50 relative">
+        {book.cover_image_url ? (
+          <img
+  src={book.cover_image_url}
+  alt={book.title}
+  className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.02]"
+/>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary to-background">
+            <BookOpen className="w-16 h-16 text-primary/20" />
+          </div>
+        )}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/10 to-transparent" />
+
+        <div className="absolute bottom-0 left-0 right-0 p-4">
+          <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary">
+            Book {book.book_number || index + 1}
+          </p>
+          <h3 className="font-heading text-xl font-bold mt-1 leading-tight">
+            {book.title}
+          </h3>
+          {book.subtitle && (
+            <p className="font-prose text-sm italic text-muted-foreground mt-1">
+              {book.subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="p-5 space-y-4">
+        <div>
+          <p className="font-heading text-[10px] tracking-widest uppercase text-primary">
+            {fallback.gate}
+          </p>
+          <p className="text-sm text-muted-foreground mt-2 leading-relaxed line-clamp-5">
+            {synopsis}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {(book.themes?.length ? book.themes : fallback.theme.split(", ")).map(
+            (theme) => (
+              <span
+                key={theme}
+                className="text-[10px] px-2 py-0.5 rounded-sm bg-secondary border border-border text-muted-foreground"
               >
-                <div className="relative">
-                  {book.cover_image_url ? (
-                    <div className="aspect-[2/3] relative bg-background overflow-hidden">
-                      <img 
-                        src={book.cover_image_url} 
-                        alt={book.title} 
-                        className={`w-full h-full object-cover transition-transform duration-500 ${book.book_number === 3 ? 'object-[top_center] scale-110' : 'group-hover:scale-105'}`} 
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </div>
-                  ) : (
-                    <div className="aspect-[2/3] bg-gradient-to-br from-secondary to-card flex items-center justify-center">
-                      <Book className="w-16 h-16 text-primary/20" />
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-5 space-y-4">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="font-heading text-lg font-bold leading-tight">{book.title}</h3>
-                        {book.subtitle && (
-                          <p className="text-sm text-muted-foreground font-prose italic mt-1">{book.subtitle}</p>
-                        )}
-                        <p className="text-xs text-muted-foreground mt-2">by Robert Leon Geter II</p>
-                      </div>
-                    </div>
-                    <p className="text-[10px] text-primary font-heading tracking-widest uppercase mt-3">
-                      Book {book.book_number}
-                    </p>
-                  </div>
-
-                  {book.synopsis && (
-                    <div className="relative">
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                        {book.synopsis}
-                      </p>
-                      <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-card to-transparent pointer-events-none" />
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] px-2 py-1 rounded-sm bg-secondary border border-border uppercase tracking-wide">
-                      {book.ebook_format || 'PDF'}
-                    </span>
-                    {isPurchased && (
-                      <span className="text-[10px] px-2 py-1 rounded-sm bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                        <CheckCircle className="w-3 h-3" /> Owned
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-border/50">
-                    <div className="text-primary font-heading text-xl font-bold">
-                      ${book.ebook_price?.toFixed(2)}
-                    </div>
-                    
-                    {isPurchased ? (
-                      <Button 
-                        size="sm" 
-                        onClick={() => handleDownload(purchasedBooks.find(p => p.book_id === book.id))}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white"
-                      >
-                        <Download className="w-4 h-4 mr-1" /> Download
-                      </Button>
-                    ) : (
-                      <Button 
-                        size="sm" 
-                        onClick={() => handlePurchase(book)}
-                        className="bg-primary hover:bg-primary/90 text-primary-foreground"
-                      >
-                        <ShoppingCart className="w-4 h-4 mr-1" /> Buy Now
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                {theme}
+              </span>
+            )
+          )}
         </div>
-      )}
 
-      <div className="mt-12 p-8 rounded-sm bg-gradient-to-br from-secondary/50 to-card border border-border/50">
-        <h4 className="font-heading text-lg font-bold mb-4 text-center">About Anu Narrative</h4>
-        <p className="text-sm text-muted-foreground text-center leading-relaxed max-w-2xl mx-auto">
-          A New Narrative - Experience the Heavens Gates saga in immersive digital form. Each book transports you deeper into the chronicles, 
-          where street wisdom meets spiritual awakening, and the empire's secrets unfold chapter by chapter.
-        </p>
-      </div>
+        <div className="grid grid-cols-2 gap-3">
+          <InfoBlock label="Format" value={book.ebook_format || "PDF"} />
+          <InfoBlock label="Price" value={price} />
+        </div>
 
-      {/* Future Authors Statement */}
-      <div className="p-6 rounded-sm bg-card/50 border border-border/50 text-center">
-        <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          <span className="font-heading text-primary font-bold uppercase tracking-wide">Coming Soon:</span> This platform will expand to feature other independent authors and creators. 
-          Stay tuned for a growing library of voices, stories, and perspectives from the Heavens Gates Music Group collective.
-        </p>
+        {book.ebook_file_url ? (
+          <a
+            href={book.ebook_file_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+          >
+            <Download className="w-4 h-4" />
+            Open Digital Book
+          </a>
+        ) : (
+          <button
+            disabled
+            className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-secondary text-muted-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide cursor-not-allowed"
+          >
+            <Download className="w-4 h-4" />
+            File Coming Soon
+          </button>
+        )}
       </div>
+    </motion.div>
+  );
+}
+
+function PathwayCard({ card, index }) {
+  const Icon = card.icon;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05 }}
+    >
+      <Link
+        to={card.to}
+        className="block h-full rounded-sm border border-border/50 bg-card p-5 hover:border-primary/40 hover:bg-primary/5 transition-all"
+      >
+        <div className="w-10 h-10 rounded-sm border border-primary/30 bg-primary/10 flex items-center justify-center">
+          <Icon className="w-5 h-5 text-primary" />
+        </div>
+
+        <h4 className="font-heading text-lg font-bold mt-4">{card.title}</h4>
+
+        <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+          {card.text}
+        </p>
+
+        <p className="inline-flex items-center gap-1 mt-4 text-[10px] font-heading uppercase tracking-widest text-primary">
+          Enter Section
+          <ChevronRight className="w-3 h-3" />
+        </p>
+      </Link>
+    </motion.div>
+  );
+}
+
+function StatBox({ label, value }) {
+  return (
+    <div className="rounded-sm border border-border/50 bg-background/50 p-4">
+      <p className="font-heading text-[10px] tracking-widest uppercase text-muted-foreground">
+        {label}
+      </p>
+      <p className="font-heading text-xl font-bold mt-1">{value}</p>
+    </div>
+  );
+}
+
+function InfoBlock({ label, value }) {
+  return (
+    <div className="rounded-sm border border-border/50 bg-background/40 p-3">
+      <p className="font-heading text-[10px] tracking-widest uppercase text-muted-foreground">
+        {label}
+      </p>
+      <p className="text-sm text-foreground mt-1">{value}</p>
     </div>
   );
 }
