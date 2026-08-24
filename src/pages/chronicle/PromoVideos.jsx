@@ -190,24 +190,36 @@ const productionSteps = [
     icon: Clapperboard,
     text:
       "Build the no-spoiler prompt using registered character assets and protected story rules.",
+    linkType: "internal-dev",
+    href: "/scene-command",
+    cta: "Open Local Tool",
   },
   {
     title: "Kling Clip",
     icon: Video,
     text:
       "Upload the clay image, paste the prompt, and generate a short motion clip.",
+    linkType: "external",
+    href: "https://klingai.com",
+    cta: "Open Kling",
   },
   {
     title: "CapCut Edit",
     icon: Film,
     text:
       "Add beat, captions, voiceover, book cover, and final call-to-action.",
+    linkType: "manual",
+    href: "",
+    cta: "Edit Final Promo",
   },
   {
     title: "Traffic Drop",
     icon: Radio,
     text:
       "Post to Facebook, YouTube Shorts, and route viewers back to the Book Library.",
+    linkType: "internal",
+    href: "/books",
+    cta: "View Book Library",
   },
 ];
 
@@ -534,27 +546,75 @@ function EpisodeCard({ episode, index, selected, onSelect }) {
 function WorkflowCard({ step, index }) {
   const Icon = step.icon;
 
-  return (
+  const cardContent = (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
-      className="rounded-sm border border-border/50 bg-card p-5"
+      className="rounded-sm border border-border/50 bg-card p-5 hover:border-primary/40 hover:bg-primary/5 transition-all"
     >
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-sm border border-primary/30 bg-primary/10 flex items-center justify-center shrink-0">
           <Icon className="w-5 h-5 text-primary" />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="font-heading text-base font-bold">{step.title}</p>
           <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
             {step.text}
           </p>
+
+          <p className="inline-flex items-center gap-1 mt-3 text-[10px] font-heading uppercase tracking-widest text-primary">
+            {step.cta}
+            <ChevronRight className="w-3 h-3" />
+          </p>
+
+          {step.linkType === "internal-dev" && !import.meta.env.DEV && (
+            <p className="text-[10px] text-muted-foreground mt-2">
+              Private production tool. Not available to public visitors.
+            </p>
+          )}
+
+          {step.linkType === "manual" && (
+            <p className="text-[10px] text-muted-foreground mt-2">
+              Manual editing step after clips are generated.
+            </p>
+          )}
         </div>
       </div>
     </motion.div>
   );
+
+  if (step.linkType === "internal-dev" && import.meta.env.DEV) {
+    return (
+      <Link to={step.href} className="block">
+        {cardContent}
+      </Link>
+    );
+  }
+
+  if (step.linkType === "internal") {
+    return (
+      <Link to={step.href} className="block">
+        {cardContent}
+      </Link>
+    );
+  }
+
+  if (step.linkType === "external" && step.href) {
+    return (
+      <a
+        href={step.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block"
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  return cardContent;
 }
 
 function StatBox({ label, value }) {
