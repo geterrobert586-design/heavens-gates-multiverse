@@ -70,12 +70,16 @@ const navItems = [
     icon: Music2,
     color: "text-primary",
   },
-  {
-    path: "/scene-command",
-    label: "Scene Command Engine",
-    icon: Clapperboard,
-    color: "text-primary",
-  },
+  ...(import.meta.env.DEV
+  ? [
+      {
+        path: "/scene-command",
+        label: "Scene Command Engine",
+        icon: Clapperboard,
+        color: "text-primary",
+      },
+    ]
+  : []),
   {
     path: "/lore",
     label: "Hidden Lore",
