@@ -311,7 +311,7 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="max-w-2xl mx-auto pb-12 space-y-6"
+      className="max-w-5xl mx-auto pb-12 space-y-6"
     >
       <button
         onClick={onBack}
@@ -320,34 +320,68 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
         <X className="w-4 h-4" /> Close Profile
       </button>
 
-      <div className="relative rounded-sm overflow-hidden bg-card border border-border/50">
-        {char.image_url ? (
-          <div className="h-96 relative overflow-hidden bg-background flex items-center justify-center border-b border-border/50">
-            <img
-              src={char.image_url}
-              alt={char.name}
-              className="w-full h-full object-contain"
-            />
-          </div>
-        ) : (
-          <div className="h-32 bg-gradient-to-br from-crimson/20 via-secondary to-card flex items-center justify-center">
-            <RoleIcon className="w-16 h-16 text-primary/20" />
-          </div>
-        )}
-
-        <div className="p-6">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="font-heading text-2xl font-bold">{char.name}</h2>
-
+      <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-6">
+        <div className="rounded-sm overflow-hidden bg-card border border-border/50">
+          {char.image_url ? (
+            <div className="h-[520px] relative overflow-hidden bg-background flex items-center justify-center border-b border-border/50">
+              <img
+                src={char.image_url}
+                alt={char.name}
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="font-heading text-[10px] tracking-[0.3em] uppercase text-primary">
+                  Character Dossier
+                </p>
+                <h2 className="font-heading text-3xl font-bold mt-1">
+                  {char.name}
+                </h2>
+                {char.alias && (
+                  <p className="font-prose text-lg italic text-muted-foreground">
+                    "{char.alias}"
+                  </p>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="h-[420px] bg-gradient-to-br from-crimson/20 via-secondary to-card flex flex-col items-center justify-center text-center px-6">
+              <RoleIcon className="w-20 h-20 text-primary/20 mb-4" />
+              <h2 className="font-heading text-3xl font-bold">{char.name}</h2>
               {char.alias && (
                 <p className="font-prose text-lg italic text-muted-foreground">
                   "{char.alias}"
                 </p>
               )}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-sm bg-card border border-border/50 p-6 space-y-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex flex-wrap gap-2 mb-3">
+                <span
+                  className={`text-[10px] px-2 py-1 rounded-sm border font-heading tracking-wide uppercase ${
+                    roleColors[char.role] || roleColors.neutral
+                  }`}
+                >
+                  {char.role}
+                </span>
+
+                {char.status && (
+                  <span
+                    className={`text-[10px] px-2 py-1 rounded-sm font-heading uppercase ${
+                      statusColors[char.status] || ""
+                    }`}
+                  >
+                    {char.status}
+                  </span>
+                )}
+              </div>
 
               {char.faction && (
-                <p className="text-xs text-primary font-heading tracking-widest uppercase mt-1">
+                <p className="text-xs text-primary font-heading tracking-widest uppercase">
                   {char.faction}
                 </p>
               )}
@@ -371,24 +405,29 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
           </div>
 
           {char.bio && (
-            <p className="font-prose text-base text-muted-foreground mt-4 leading-relaxed">
-              {char.bio}
-            </p>
+            <div>
+              <p className="font-heading text-[10px] tracking-widest text-muted-foreground uppercase mb-2">
+                Role Summary
+              </p>
+              <p className="font-prose text-base text-muted-foreground leading-relaxed">
+                {char.bio}
+              </p>
+            </div>
           )}
 
           {char.quote && (
-            <div className="mt-4 p-4 border-l-2 border-primary/40 bg-primary/5">
-              <p className="font-prose text-base italic text-foreground">
+            <div className="p-4 border-l-2 border-primary/40 bg-primary/5">
+              <p className="font-prose text-lg italic text-foreground leading-relaxed">
                 "{char.quote}"
               </p>
-              <p className="font-heading text-[10px] tracking-widest text-primary mt-1.5 uppercase">
+              <p className="font-heading text-[10px] tracking-widest text-primary mt-2 uppercase">
                 — {char.name}
               </p>
             </div>
           )}
 
           {char.skills?.length > 0 && (
-            <div className="mt-4">
+            <div>
               <p className="font-heading text-[10px] tracking-widest text-muted-foreground uppercase mb-2">
                 Skills & Domains
               </p>
@@ -397,7 +436,7 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
                 {char.skills.map((s) => (
                   <span
                     key={s}
-                    className="text-[11px] px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground"
+                    className="text-[11px] px-2 py-1 rounded-sm bg-secondary border border-border text-foreground"
                   >
                     {s}
                   </span>
@@ -407,7 +446,7 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
           )}
 
           {char.backstory && (
-            <div className="mt-4">
+            <div>
               <p className="font-heading text-[10px] tracking-widest text-muted-foreground uppercase mb-2">
                 Backstory
               </p>
@@ -419,7 +458,7 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
           )}
 
           {char.relationships?.length > 0 && (
-            <div className="mt-4">
+            <div>
               <p className="font-heading text-[10px] tracking-widest text-muted-foreground uppercase mb-2">
                 Connections
               </p>
@@ -428,7 +467,7 @@ function CharacterProfile({ char, onBack, onEdit, onDelete }) {
                 {char.relationships.map((rel, i) => (
                   <div
                     key={`${rel.character_name}-${i}`}
-                    className="flex items-center gap-3 p-2 rounded-sm bg-secondary/50 border border-border/50 text-sm"
+                    className="flex flex-wrap items-center gap-2 p-2 rounded-sm bg-secondary/50 border border-border/50 text-sm"
                   >
                     <span className="text-foreground font-medium">
                       {rel.character_name}
