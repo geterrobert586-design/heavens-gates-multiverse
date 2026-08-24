@@ -1,418 +1,591 @@
-import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Play, Plus, Trash2, Edit, Eye, EyeOff, Film, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
+  BookOpen,
+  ChevronRight,
+  Clapperboard,
+  Film,
+  Music2,
+  PlayCircle,
+  Radio,
+  ShieldCheck,
+  Sparkles,
+  Video,
+} from "lucide-react";
 import SectionHeader from "../../components/shared/SectionHeader";
 
-const sceneTypes = {
-  character_intro: { label: "Character Intro", color: "bg-primary/20 text-primary" },
-  key_moment: { label: "Key Moment", color: "bg-crimson/20 text-crimson" },
-  doctrine: { label: "Doctrine", color: "bg-amber-600/20 text-amber-600" },
-  location: { label: "Location", color: "bg-emerald-600/20 text-emerald-600" },
-  quote: { label: "Quote", color: "bg-purple-600/20 text-purple-600" },
-  teaser: { label: "Teaser", color: "bg-blue-600/20 text-blue-600" },
+const statusStyles = {
+  concept: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+  "in production": "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  ready: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+  released: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
 };
 
+const campaignStats = [
+  { label: "Campaign", value: "60-Second Files" },
+  { label: "Current Mode", value: "Trailer Room" },
+  { label: "Spoiler Rule", value: "Protected" },
+  { label: "Traffic Target", value: "Book Library" },
+];
+
+const promoEpisodes = [
+  {
+    id: "hg-promo-001",
+    episode: "001",
+    title: "Before the Laugh",
+    type: "Conflict Teaser",
+    status: "in production",
+    duration: "15-30 seconds",
+    format: "Vertical 9:16",
+    characters: ["Barry Parker", "Slim Mac"],
+    sourceTool: "Scene Command Engine",
+    destination: "/books",
+    hook:
+      "Barry speaks on how industry giants and local gangsters tried to take Heavens Gates down.",
+    purpose:
+      "Set up the pressure around Heavens Gates without revealing the deeper book conflict.",
+    caption:
+      "They tried to break the gates before they understood what was behind them.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-002",
+    episode: "002",
+    title: "The Builder Laughs Last",
+    type: "Two Character Scene",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Barry Parker", "Makaila Hill Parker"],
+    sourceTool: "Scene Command Engine",
+    destination: "/books",
+    hook:
+      "Barry and Makaila laugh after surviving pressure that was meant to break the structure.",
+    purpose:
+      "Show chemistry, strategy, and quiet victory without exposing the book contents.",
+    caption:
+      "Pressure did not break them. It organized them.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-003",
+    episode: "003",
+    title: "Enter Heavens Gates",
+    type: "World Invitation",
+    status: "concept",
+    duration: "10-20 seconds",
+    format: "Vertical 9:16",
+    characters: ["Barry Parker", "Makaila Hill Parker", "Book Covers"],
+    sourceTool: "Scene Command Engine",
+    destination: "/books",
+    hook:
+      "A closing invitation that points viewers toward the books and the larger Multiverse.",
+    purpose:
+      "Push viewers toward Book One while preserving mystery.",
+    caption:
+      "The music was only the signal. The real story lives behind the gates.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-004",
+    episode: "004",
+    title: "Barry Parker: The Builder",
+    type: "Character Teaser",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Barry Parker"],
+    sourceTool: "Scene Command Engine",
+    destination: "/characters",
+    hook:
+      "Barry Parker is introduced as a founder, strategist, and builder of infrastructure.",
+    purpose:
+      "Make the audience curious about Barry without summarizing his story.",
+    caption:
+      "He was not chasing fame. He was building infrastructure.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-005",
+    episode: "005",
+    title: "Makaila: The Paper Shield",
+    type: "Character Teaser",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Makaila Hill Parker"],
+    sourceTool: "Scene Command Engine",
+    destination: "/characters",
+    hook:
+      "Makaila is introduced as the strategy, paperwork, and protection layer of Heavens Gates.",
+    purpose:
+      "Show that the empire survives because somebody understands the paperwork.",
+    caption:
+      "Some people fight with noise. Makaila fought with structure.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-006",
+    episode: "006",
+    title: "Lil Gangsta: Too Much Fire",
+    type: "Character Teaser",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Lil Gangsta"],
+    sourceTool: "Scene Command Engine",
+    destination: "/characters",
+    hook:
+      "Lil Gangsta is introduced as raw street fire that needs a forge before it burns out.",
+    purpose:
+      "Create interest around the artist without revealing his full arc.",
+    caption:
+      "Too much fire. Not enough forge.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-007",
+    episode: "007",
+    title: "Sarah Rae: Old Soul Frequency",
+    type: "Character Teaser",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Sarah Rae"],
+    sourceTool: "Scene Command Engine",
+    destination: "/characters",
+    hook:
+      "Sarah Rae is introduced as a voice carrying pain, grace, and spiritual gravity.",
+    purpose:
+      "Sell the emotional sound of Heavens Gates without revealing story turns.",
+    caption:
+      "Some voices sing. Some voices remember.",
+    videoUrl: "",
+  },
+  {
+    id: "hg-promo-008",
+    episode: "008",
+    title: "Slim Mac: The Local Gatekeeper",
+    type: "Antagonist Teaser",
+    status: "concept",
+    duration: "30-60 seconds",
+    format: "Vertical 9:16",
+    characters: ["Slim Mac"],
+    sourceTool: "Scene Command Engine",
+    destination: "/characters",
+    hook:
+      "Slim Mac is introduced as the local gatekeeper who mistakes control for power.",
+    purpose:
+      "Show the first layer of opposition without making him bigger than the world.",
+    caption:
+      "He wanted the gate. He never understood the kingdom.",
+    videoUrl: "",
+  },
+];
+
+const productionSteps = [
+  {
+    title: "Scene Command",
+    icon: Clapperboard,
+    text:
+      "Build the no-spoiler prompt using registered character assets and protected story rules.",
+  },
+  {
+    title: "Kling Clip",
+    icon: Video,
+    text:
+      "Upload the clay image, paste the prompt, and generate a short motion clip.",
+  },
+  {
+    title: "CapCut Edit",
+    icon: Film,
+    text:
+      "Add beat, captions, voiceover, book cover, and final call-to-action.",
+  },
+  {
+    title: "Traffic Drop",
+    icon: Radio,
+    text:
+      "Post to Facebook, YouTube Shorts, and route viewers back to the Book Library.",
+  },
+];
+
 export default function PromoVideos() {
-  const [selectedVideo, setSelectedVideo] = useState(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [selectedId, setSelectedId] = useState(promoEpisodes[0].id);
 
-  useEffect(() => {
-    base44.auth.me().then(user => {
-      setIsAdmin(user?.role === 'admin');
-    });
-  }, []);
+  const selectedEpisode = useMemo(() => {
+    return promoEpisodes.find((episode) => episode.id === selectedId);
+  }, [selectedId]);
 
-  const queryClient = useQueryClient();
+  const releasedCount = promoEpisodes.filter(
+    (episode) => episode.status === "released"
+  ).length;
 
-  const { data: videos = [], isLoading } = useQuery({
-    queryKey: ["promoVideos"],
-    queryFn: () => base44.entities.PromoVideo.list("-orderNumber"),
-    initialData: [],
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: (id) => base44.entities.PromoVideo.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["promoVideos"] });
-      setSelectedVideo(null);
-    },
-  });
-
-  const togglePublishMutation = useMutation({
-    mutationFn: ({ id, isPublished }) =>
-      base44.entities.PromoVideo.update(id, { isPublished: !isPublished }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["promoVideos"] });
-    },
-  });
-
-  const handleGenerateVideo = async (videoData) => {
-    setIsGenerating(true);
-    try {
-      const response = await base44.functions.invoke("generatePromoVideo", {
-        prompt: videoData.prompt,
-        label: videoData.title,
-      });
-      if (response.data.url) {
-        await base44.entities.PromoVideo.create({
-          ...videoData,
-          videoUrl: response.data.url,
-        });
-        queryClient.invalidateQueries({ queryKey: ["promoVideos"] });
-        setDialogOpen(false);
-      }
-    } catch (error) {
-      console.error("Failed to generate video:", error);
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const publishedVideos = videos.filter((v) => v.isPublished);
-
-  if (!isAdmin) {
-    return (
-      <div className="text-center py-24">
-        <Film className="w-16 h-16 text-muted-foreground/30 mx-auto mb-6" />
-        <h2 className="font-heading text-xl font-bold mb-2">Coming Soon</h2>
-        <p className="text-muted-foreground max-w-md mx-auto">
-          Our claymation promotional video series is currently in production. Check back soon for exclusive visual teasers from the Heavens Gates Chronicles.
-        </p>
-      </div>
-    );
-  }
+  const activeCount = promoEpisodes.filter(
+    (episode) =>
+      episode.status === "in production" || episode.status === "ready"
+  ).length;
 
   return (
     <div className="space-y-8 pb-12">
-      <div className="flex items-start justify-between">
-        <SectionHeader
-          eyebrow="Claymation Promotional Series"
-          title="Heavens Gates Chronicles: Visual Teasers"
-          subtitle="10-15 atmospheric claymation-style clips promoting the book and app. Stop-motion aesthetic with textured, handcrafted visuals."
-        />
-        {isAdmin && (
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="bg-primary hover:bg-primary/90 gap-2">
-                <Plus className="w-4 h-4" />
-                Generate New Clip
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-2xl">
-              <DialogHeader>
-                <DialogTitle>Generate Promotional Video Clip</DialogTitle>
-              </DialogHeader>
-              <VideoGeneratorForm
-                onSubmit={handleGenerateVideo}
-                onCancel={() => setDialogOpen(false)}
-                isGenerating={isGenerating}
+      <SectionHeader
+        eyebrow="Trailer Room"
+        title="Heavens Gates Promo Videos"
+        subtitle="A no-spoiler media room for trailers, character teasers, soundtrack clips, and 60-second Multiverse files that drive viewers back to the books."
+      />
+
+      <section className="rounded-sm border border-border/50 bg-card overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="p-6 md:p-8 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-sm border border-primary/30 bg-primary/10 px-3 py-1">
+              <PlayCircle className="w-4 h-4 text-primary" />
+              <span className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary">
+                Public Trailer Room
+              </span>
+            </div>
+
+            <div>
+              <h2 className="font-heading text-3xl md:text-5xl font-bold leading-tight">
+                Sell the world.
+                <span className="block text-primary">
+                  Protect the pages.
+                </span>
+              </h2>
+
+              <p className="text-muted-foreground mt-4 leading-relaxed max-w-2xl">
+                The Trailer Room is where finished promo clips live after they
+                are created through the private Scene Command workflow. Every
+                video should create curiosity, introduce the world, and guide
+                visitors toward the Book Library.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/books"
+                className="inline-flex items-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+              >
+                <BookOpen className="w-4 h-4" />
+                Enter Book Library
+              </Link>
+
+              <Link
+                to="/soundtrack"
+                className="inline-flex items-center gap-2 rounded-sm border border-border bg-secondary px-4 py-2 text-xs font-heading uppercase tracking-wide text-foreground hover:border-primary/40 transition-colors"
+              >
+                <Music2 className="w-4 h-4" />
+                Hear the Soundtrack
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-primary/15 via-secondary to-background p-6 md:p-8 border-t lg:border-t-0 lg:border-l border-border/50">
+            <div className="grid grid-cols-2 gap-3">
+              {campaignStats.map((stat) => (
+                <StatBox key={stat.label} label={stat.label} value={stat.value} />
+              ))}
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <StatBox label="Released" value={releasedCount} />
+              <StatBox label="Active" value={activeCount} />
+            </div>
+
+            <div className="mt-4 rounded-sm border border-primary/30 bg-primary/10 p-4">
+              <p className="font-heading text-[10px] tracking-widest uppercase text-primary">
+                Campaign Rule
+              </p>
+              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+                Do not summarize the books. Use video to open a door, then let
+                the books carry the full story.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {selectedEpisode && (
+        <FeaturedEpisode episode={selectedEpisode} />
+      )}
+
+      <section className="grid grid-cols-1 xl:grid-cols-[1.05fr_0.95fr] gap-6">
+        <div className="space-y-4">
+          <PanelTitle icon={Sparkles} title="60-Second Multiverse Files" />
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {promoEpisodes.map((episode, index) => (
+              <EpisodeCard
+                key={episode.id}
+                episode={episode}
+                index={index}
+                selected={episode.id === selectedId}
+                onSelect={() => setSelectedId(episode.id)}
               />
-            </DialogContent>
-          </Dialog>
-        )}
-        {!isAdmin && <div className="w-[140px]" />}
-      </div>
+            ))}
+          </div>
+        </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 rounded-sm bg-card border border-border/50">
-          <p className="font-heading text-[10px] tracking-widest text-primary uppercase">Total Clips</p>
-          <p className="font-heading text-2xl font-bold mt-1">{videos.length}</p>
-        </div>
-        <div className="p-4 rounded-sm bg-card border border-border/50">
-          <p className="font-heading text-[10px] tracking-widest text-primary uppercase">Published</p>
-          <p className="font-heading text-2xl font-bold mt-1">{publishedVideos.length}</p>
-        </div>
-        <div className="p-4 rounded-sm bg-card border border-border/50">
-          <p className="font-heading text-[10px] tracking-widest text-primary uppercase">Duration</p>
-          <p className="font-heading text-2xl font-bold mt-1">6s each</p>
-        </div>
-      </div>
+        <div className="space-y-4">
+          <PanelTitle icon={ShieldCheck} title="Production Workflow" />
 
-      {/* Video Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {publishedVideos.map((video, idx) => (
-          <motion.div
-            key={video.id}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.05 }}
-            className="group relative overflow-hidden rounded-sm border border-border/50 bg-card hover:border-primary/30 transition-all"
-          >
-            {/* Video Preview */}
-            <div className="aspect-video bg-secondary relative overflow-hidden">
-              {video.videoUrl ? (
-                <video
-                  src={video.videoUrl}
-                  className="w-full h-full object-cover"
-                  loop
-                  muted
-                  onMouseEnter={(e) => e.target.play()}
-                  onMouseLeave={(e) => {
-                    e.target.pause();
-                    e.target.currentTime = 0;
-                  }}
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Film className="w-8 h-8 text-muted-foreground/50" />
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60" />
+          <div className="space-y-3">
+            {productionSteps.map((step, index) => (
+              <WorkflowCard key={step.title} step={step} index={index} />
+            ))}
+          </div>
+
+          <section className="rounded-sm border border-border/50 bg-card p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <BookOpen className="w-4 h-4 text-primary" />
+              <h3 className="font-heading text-lg tracking-wide uppercase">
+                Traffic Rule
+              </h3>
             </div>
 
-            {/* Content */}
-            <div className="p-4 space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-heading text-sm font-semibold">{video.title}</h3>
-                  {video.featuredCharacter && (
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
-                      {video.featuredCharacter}
-                    </p>
-                  )}
-                </div>
-                <Badge className={sceneTypes[video.sceneType]?.color}>
-                  {sceneTypes[video.sceneType]?.label}
-                </Badge>
-              </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Every promo should end with one clear destination: the Book
+              Library. The videos build attention, but the books are the heart
+              of the Multiverse.
+            </p>
 
-              {video.description && (
-                <p className="text-[12px] text-muted-foreground leading-relaxed">
-                  {video.description}
-                </p>
-              )}
-
-              {/* Actions */}
-              <div className="flex items-center gap-2 pt-2 border-t border-border/30">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-xs"
-                  onClick={() => setSelectedVideo(video)}
-                >
-                  <Play className="w-3 h-3 mr-1" />
-                  Watch
-                </Button>
-                {isAdmin && (
-                  <>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-xs ml-auto"
-                      onClick={() =>
-                        togglePublishMutation.mutate({
-                          id: video.id,
-                          isPublished: video.isPublished,
-                        })
-                      }
-                    >
-                      {video.isPublished ? (
-                        <Eye className="w-3 h-3 mr-1" />
-                      ) : (
-                        <EyeOff className="w-3 h-3 mr-1" />
-                      )}
-                      {video.isPublished ? "Published" : "Hidden"}
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-destructive hover:text-destructive"
-                      onClick={() => deleteMutation.mutate(video.id)}
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </Button>
-                  </>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Video Player Dialog */}
-      {selectedVideo && (
-        <Dialog open={!!selectedVideo} onOpenChange={() => setSelectedVideo(null)}>
-          <DialogContent className="max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{selectedVideo.title}</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="aspect-video bg-secondary rounded-sm overflow-hidden">
-                {selectedVideo.videoUrl && (
-                  <video
-                    src={selectedVideo.videoUrl}
-                    className="w-full h-full object-cover"
-                    controls
-                    autoPlay
-                    loop
-                  />
-                )}
-              </div>
-              <div className="space-y-2">
-                <p className="text-sm text-muted-foreground">{selectedVideo.description}</p>
-                {selectedVideo.featuredCharacter && (
-                  <p className="text-[12px] text-muted-foreground">
-                    Featured: {selectedVideo.featuredCharacter}
-                  </p>
-                )}
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
-      )}
-
-      {publishedVideos.length === 0 && !isLoading && (
-        <div className="text-center py-12">
-          <Film className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-          <p className="font-heading text-sm text-muted-foreground">
-            No promotional clips yet. Generate your first claymation teaser!
-          </p>
+            <Link
+              to="/books"
+              className="inline-flex items-center gap-2 mt-4 text-xs font-heading uppercase tracking-wide text-primary hover:text-primary/80"
+            >
+              Go to Book Library
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </section>
         </div>
-      )}
+      </section>
     </div>
   );
 }
 
-function VideoGeneratorForm({ onSubmit, onCancel, isGenerating }) {
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    featuredCharacter: "",
-    sceneType: "character_intro",
-    orderNumber: 1,
-    prompt: "",
-  });
+function FeaturedEpisode({ episode }) {
+  return (
+    <motion.section
+      key={episode.id}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="rounded-sm border border-primary/30 bg-card overflow-hidden"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="min-h-[320px] bg-gradient-to-br from-background via-secondary to-primary/20 border-b lg:border-b-0 lg:border-r border-border/50 flex items-center justify-center p-6">
+          {episode.videoUrl ? (
+            <video
+              src={episode.videoUrl}
+              controls
+              className="w-full h-full max-h-[520px] rounded-sm object-cover"
+            />
+          ) : (
+            <div className="text-center max-w-sm">
+              <div className="w-20 h-20 rounded-sm border border-primary/30 bg-primary/10 flex items-center justify-center mx-auto">
+                <PlayCircle className="w-10 h-10 text-primary" />
+              </div>
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSubmit(formData);
-  };
+              <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary mt-5">
+                Video Slot
+              </p>
+
+              <h3 className="font-heading text-2xl font-bold mt-2">
+                Clip Not Uploaded Yet
+              </h3>
+
+              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                Once the final Kling / CapCut export is ready, this card can
+                point to the finished promo video.
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="p-6 md:p-8 space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary">
+              Episode {episode.episode}
+            </span>
+
+            <span
+              className={`text-[9px] px-2 py-0.5 rounded-sm border font-heading uppercase ${
+                statusStyles[episode.status] || statusStyles.concept
+              }`}
+            >
+              {episode.status}
+            </span>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-3xl font-bold">
+              {episode.title}
+            </h2>
+
+            <p className="text-xs text-primary font-heading tracking-wide uppercase mt-2">
+              {episode.type} · {episode.duration} · {episode.format}
+            </p>
+          </div>
+
+          <p className="text-muted-foreground leading-relaxed">
+            {episode.hook}
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <InfoBlock label="Purpose" value={episode.purpose} />
+            <InfoBlock label="Source Tool" value={episode.sourceTool} />
+          </div>
+
+          <div>
+            <p className="font-heading text-[10px] tracking-widest uppercase text-muted-foreground mb-2">
+              Characters / Assets
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {episode.characters.map((character) => (
+                <span
+                  key={character}
+                  className="text-[11px] px-2 py-1 rounded-sm bg-secondary border border-border text-foreground"
+                >
+                  {character}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-4 border-l-2 border-primary/40 bg-primary/5">
+            <p className="font-heading text-[10px] tracking-widest uppercase text-primary mb-2">
+              Caption Line
+            </p>
+            <p className="font-prose text-base italic text-foreground">
+              “{episode.caption}”
+            </p>
+          </div>
+
+          <Link
+            to={episode.destination}
+            className="inline-flex items-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+          >
+            Continue Into the Archive
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </motion.section>
+  );
+}
+
+function EpisodeCard({ episode, index, selected, onSelect }) {
+  return (
+    <motion.button
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.04 }}
+      onClick={onSelect}
+      className={`text-left rounded-sm border bg-card overflow-hidden transition-all ${
+        selected
+          ? "border-primary/50 bg-primary/5"
+          : "border-border/50 hover:border-primary/40"
+      }`}
+    >
+      <div className="p-4 space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-heading text-[10px] tracking-[0.25em] uppercase text-primary">
+              Episode {episode.episode}
+            </p>
+
+            <h3 className="font-heading text-lg font-bold mt-1">
+              {episode.title}
+            </h3>
+          </div>
+
+          <span
+            className={`text-[9px] px-2 py-0.5 rounded-sm border font-heading uppercase shrink-0 ${
+              statusStyles[episode.status] || statusStyles.concept
+            }`}
+          >
+            {episode.status}
+          </span>
+        </div>
+
+        <p className="text-xs text-primary font-heading tracking-wide uppercase">
+          {episode.type}
+        </p>
+
+        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+          {episode.hook}
+        </p>
+
+        <div className="flex flex-wrap gap-1.5">
+          {episode.characters.slice(0, 3).map((character) => (
+            <span
+              key={character}
+              className="text-[10px] px-2 py-0.5 rounded-sm bg-secondary border border-border text-muted-foreground"
+            >
+              {character}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.button>
+  );
+}
+
+function WorkflowCard({ step, index }) {
+  const Icon = step.icon;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="title">Clip Title</Label>
-        <Input
-          id="title"
-          value={formData.title}
-          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-          placeholder="e.g., Barry Parker - The Architect"
-          required
-        />
-      </div>
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05 }}
+      className="rounded-sm border border-border/50 bg-card p-5"
+    >
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-sm border border-primary/30 bg-primary/10 flex items-center justify-center shrink-0">
+          <Icon className="w-5 h-5 text-primary" />
+        </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="description">Scene Description</Label>
-        <Textarea
-          id="description"
-          value={formData.description}
-          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-          placeholder="Describe what happens in this 6-second clip..."
-          rows={3}
-          required
-        />
+        <div>
+          <p className="font-heading text-base font-bold">{step.title}</p>
+          <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+            {step.text}
+          </p>
+        </div>
       </div>
+    </motion.div>
+  );
+}
 
-      <div className="space-y-2">
-        <Label htmlFor="featuredCharacter">Featured Character</Label>
-        <Input
-          id="featuredCharacter"
-          value={formData.featuredCharacter}
-          onChange={(e) => setFormData({ ...formData, featuredCharacter: e.target.value })}
-          placeholder="e.g., Barry Parker, Makaila Hill Parker"
-        />
-      </div>
+function StatBox({ label, value }) {
+  return (
+    <div className="rounded-sm border border-border/50 bg-background/50 p-4">
+      <p className="font-heading text-[10px] tracking-widest uppercase text-muted-foreground">
+        {label}
+      </p>
+      <p className="font-heading text-xl font-bold mt-1">{value}</p>
+    </div>
+  );
+}
 
-      <div className="space-y-2">
-        <Label htmlFor="sceneType">Scene Type</Label>
-        <Select
-          value={formData.sceneType}
-          onValueChange={(value) => setFormData({ ...formData, sceneType: value })}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {Object.entries(sceneTypes).map(([key, { label }]) => (
-              <SelectItem key={key} value={key}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+function PanelTitle({ icon: Icon, title }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Icon className="w-4 h-4 text-primary" />
+      <h3 className="font-heading text-lg tracking-wide uppercase">
+        {title}
+      </h3>
+    </div>
+  );
+}
 
-      <div className="space-y-2">
-        <Label htmlFor="orderNumber">Display Order</Label>
-        <Input
-          id="orderNumber"
-          type="number"
-          value={formData.orderNumber}
-          onChange={(e) => setFormData({ ...formData, orderNumber: parseInt(e.target.value) })}
-        />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="prompt">AI Video Generation Prompt</Label>
-        <Textarea
-          id="prompt"
-          value={formData.prompt}
-          onChange={(e) => setFormData({ ...formData, prompt: e.target.value })}
-          placeholder="Detailed visual prompt for claymation style... Be specific about lighting, mood, character appearance, camera angle, and action."
-          rows={4}
-          required
-        />
-        <p className="text-[11px] text-muted-foreground">
-          Example: "Claymation stop-motion style. Barry Parker standing on a rooftop overlooking Columbia, South Carolina at dusk. Warm golden lighting, textured clay aesthetic, atmospheric smoke. Camera slowly pushes in. Moody, cinematic, handcrafted look."
-        </p>
-      </div>
-
-      <div className="flex gap-3 pt-4">
-        <Button type="button" variant="outline" onClick={onCancel} className="flex-1">
-          Cancel
-        </Button>
-        <Button
-          type="submit"
-          className="flex-1 bg-primary hover:bg-primary/90"
-          disabled={isGenerating}
-        >
-          {isGenerating ? (
-            <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Generating... (30-60s)
-            </>
-          ) : (
-            <>
-              <Film className="w-4 h-4 mr-2" />
-              Generate 6s Clip
-            </>
-          )}
-        </Button>
-      </div>
-    </form>
+function InfoBlock({ label, value }) {
+  return (
+    <div className="rounded-sm border border-border/50 bg-background/40 p-3">
+      <p className="font-heading text-[10px] tracking-widest uppercase text-muted-foreground">
+        {label}
+      </p>
+      <p className="text-sm text-foreground mt-1 leading-relaxed">{value}</p>
+    </div>
   );
 }
