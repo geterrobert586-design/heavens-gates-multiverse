@@ -24,7 +24,6 @@ import Audiobook from "./pages/chronicle/Audiobook";
 import OwnershipAcademy from "./pages/chronicle/OwnershipAcademy";
 import HD369Doctrine from "./pages/chronicle/HD369Doctrine";
 import PromoVideos from "./pages/chronicle/PromoVideos";
-import BeatStore from "./pages/chronicle/BeatStore";
 import BeatLicenseSuccess from "./pages/chronicle/BeatLicenseSuccess";
 import MyLicenses from "./pages/chronicle/MyLicenses";
 import Ebooks from "./pages/chronicle/Ebooks";
@@ -85,6 +84,7 @@ const AuthenticatedApp = () => {
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/soundtrack" element={<Soundtrack />} />
+        <Route path="/beat-store" element={<BeatStore />} />
 
         {import.meta.env.DEV && SceneCommand && (
           <Route
