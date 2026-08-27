@@ -19,7 +19,6 @@ import {
   Crown,
   Sparkles,
   Film,
-  Disc,
   FileText,
   Library,
   Settings,
@@ -70,6 +69,12 @@ const navItems = [
     icon: Music2,
     color: "text-primary",
   },
+  {
+  path: "/beat-store",
+  label: "Beat Store",
+  icon: Music2,
+  color: "text-primary",
+},
   ...(import.meta.env.DEV
   ? [
       {
@@ -125,7 +130,7 @@ const navItems = [
   {
     path: "/beats",
     label: "Beat Store",
-    icon: Disc,
+    icon: Music2,
     color: "text-primary",
   },
   {
@@ -266,3 +271,4 @@ export default function ChronicleNav() {
     </>
   );
 }
+

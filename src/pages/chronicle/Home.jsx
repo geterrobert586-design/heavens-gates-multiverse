@@ -107,6 +107,58 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* Command Portrait */}
+      <section className="rounded-sm border border-primary/30 bg-card overflow-hidden gold-glow">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative bg-background overflow-hidden border-b lg:border-b-0 lg:border-r border-border/50">
+            <img
+              src="/images/home/hg-command-family-photo.jpg"
+              alt="Heavens Gates command portrait"
+              className="w-full h-full max-h-[620px] object-cover object-center"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+          </div>
+
+          <div className="p-6 md:p-8 space-y-4 flex flex-col justify-center">
+            <p className="font-heading text-[10px] tracking-[0.35em] text-primary uppercase">
+              The Inner Circle
+            </p>
+
+            <h3 className="font-heading text-3xl md:text-4xl font-black leading-tight text-foreground">
+              Heavens Gates is not just a story.
+              <span className="block text-primary">
+                It is a house of power.
+              </span>
+            </h3>
+
+            <p className="font-prose text-base text-muted-foreground leading-relaxed">
+              The builders, artists, strategists, bloodline carriers, and
+              protectors stand inside one world. Every face carries pressure.
+              Every role carries purpose. Every room points back to ownership.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/characters"
+                className="inline-flex items-center gap-2 rounded-sm bg-primary text-primary-foreground px-4 py-2 text-xs font-heading uppercase tracking-wide"
+              >
+                Enter Character Vault
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                to="/promos"
+                className="inline-flex items-center gap-2 rounded-sm border border-border bg-secondary px-4 py-2 text-xs font-heading uppercase tracking-wide text-foreground hover:border-primary/40 transition-colors"
+              >
+                Watch Promo Videos
+                <Film className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Promo */}
       <section className="rounded-sm border border-primary/30 bg-card overflow-hidden gold-glow">
         <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">

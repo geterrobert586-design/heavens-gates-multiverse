@@ -24,6 +24,7 @@ import Audiobook from "./pages/chronicle/Audiobook";
 import OwnershipAcademy from "./pages/chronicle/OwnershipAcademy";
 import HD369Doctrine from "./pages/chronicle/HD369Doctrine";
 import PromoVideos from "./pages/chronicle/PromoVideos";
+import BeatStore from "./pages/chronicle/BeatStore";
 import BeatLicenseSuccess from "./pages/chronicle/BeatLicenseSuccess";
 import MyLicenses from "./pages/chronicle/MyLicenses";
 import Ebooks from "./pages/chronicle/Ebooks";
@@ -42,7 +43,9 @@ const LoadingScreen = () => (
           HG
         </span>
       </div>
+
       <div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin" />
+
       <p className="font-heading text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
         Loading the Archive...
       </p>
@@ -85,6 +88,7 @@ const AuthenticatedApp = () => {
         <Route path="/locations" element={<Locations />} />
         <Route path="/soundtrack" element={<Soundtrack />} />
         <Route path="/beat-store" element={<BeatStore />} />
+        <Route path="/beats" element={<BeatStore />} />
 
         {import.meta.env.DEV && SceneCommand && (
           <Route
@@ -105,7 +109,6 @@ const AuthenticatedApp = () => {
         <Route path="/academy" element={<OwnershipAcademy />} />
         <Route path="/hd369" element={<HD369Doctrine />} />
         <Route path="/promos" element={<PromoVideos />} />
-        <Route path="/beats" element={<BeatStore />} />
         <Route path="/beats/success" element={<BeatLicenseSuccess />} />
         <Route path="/my-licenses" element={<MyLicenses />} />
         <Route path="/books" element={<Ebooks />} />
