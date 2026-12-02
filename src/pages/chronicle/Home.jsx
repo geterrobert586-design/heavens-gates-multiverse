@@ -214,10 +214,10 @@ export default function Home() {
       <section className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 items-center rounded-sm border border-primary/20 bg-card/50 p-4 md:p-6 overflow-hidden gold-glow">
         <div className="relative rounded-sm overflow-hidden border border-primary/20 bg-background">
           <img
-            src="/assets/heavens-gates-launch-poster.png"
-            alt="Heavens Gates Multiverse launch poster"
-            className="w-full h-full object-cover"
-          />
+  src="/images/home/hg-command-family-photo.jpg"
+  alt="Heavens Gates command portrait"
+  className="w-full h-full object-contain object-center"
+/>
         </div>
 
         <div className="space-y-5">

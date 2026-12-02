@@ -30,6 +30,28 @@ const campaignStats = [
 ];
 
 const promoEpisodes = [
+    {
+    id: "hg-promo-000",
+    episode: "000",
+    title: "Heaven's Gates",
+    type: "Official Song Promo",
+    status: "released",
+    duration: "36 seconds",
+    format: "Vertical social video",
+    characters: [
+      "Heavens Gates Music Group",
+      "Urban Guerillaz Beats & Production",
+    ],
+    sourceTool: "Original poem / music remix",
+    destination: "/soundtrack",
+    videoUrl: "/videos/promos/HG_Heavens_Gates_Remix_Promo_web.mp4",
+    hook:
+      "A remix built from a poem written years ago during incarceration at Kershaw and later brought to life through music.",
+    purpose:
+      "Establish the emotional origin of the Heavens Gates movement and show that the Multiverse is rooted in real transformation, memory, survival, and fulfillment.",
+    caption:
+      "Written in confinement. Reborn through music. Heaven's Gates was never just a title.",
+  },
   {
     id: "hg-promo-001",
     episode: "001",
@@ -224,7 +246,11 @@ const productionSteps = [
 ];
 
 export default function PromoVideos() {
-  const [selectedId, setSelectedId] = useState(promoEpisodes[0].id);
+  const defaultPromoId =
+    promoEpisodes.find((episode) => episode.id === "hg-promo-000")?.id ||
+    promoEpisodes[0]?.id;
+
+  const [selectedId, setSelectedId] = useState(defaultPromoId);
 
   const selectedEpisode = useMemo(() => {
     return promoEpisodes.find((episode) => episode.id === selectedId);
