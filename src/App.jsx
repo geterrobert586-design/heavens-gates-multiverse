@@ -7,7 +7,10 @@ import PageNotFound from "./lib/PageNotFound";
 import { AuthProvider, useAuth } from "@/lib/AuthContext";
 import UserNotRegisteredError from "@/components/UserNotRegisteredError";
 
+// Multiverse Layout
 import ChronicleLayout from "./components/layout/ChronicleLayout";
+
+// Core Multiverse Pages
 import Home from "./pages/chronicle/Home";
 import Chronicle from "./pages/chronicle/Chronicle";
 import Characters from "./pages/chronicle/Characters";
@@ -23,6 +26,8 @@ import BarryChat from "./pages/chronicle/BarryChat";
 import Audiobook from "./pages/chronicle/Audiobook";
 import OwnershipAcademy from "./pages/chronicle/OwnershipAcademy";
 import HD369Doctrine from "./pages/chronicle/HD369Doctrine";
+
+// Media and Commerce
 import PromoVideos from "./pages/chronicle/PromoVideos";
 import BeatStore from "./pages/chronicle/BeatStore";
 import BeatLicenseSuccess from "./pages/chronicle/BeatLicenseSuccess";
@@ -31,10 +36,16 @@ import Ebooks from "./pages/chronicle/Ebooks";
 import EbookSuccess from "./pages/chronicle/EbookSuccess";
 import ManageEbooks from "./pages/admin/ManageEbooks";
 
+// Interactive Chronicles
+import InteractiveHome from "./interactive/InteractiveHome";
+import EpisodeZero from "./interactive/EpisodeZero";
+
+// Private Production Tools — Local Development Only
 const SceneCommand = import.meta.env.DEV
   ? lazy(() => import("./pages/chronicle/SceneCommand"))
   : null;
 
+// Loading Screen
 const LoadingScreen = () => (
   <div className="fixed inset-0 flex items-center justify-center bg-background">
     <div className="flex flex-col items-center gap-4">
@@ -79,6 +90,8 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route element={<ChronicleLayout />}>
+
+        {/* Core Multiverse */}
         <Route path="/" element={<Home />} />
         <Route path="/chronicle" element={<Chronicle />} />
         <Route path="/characters" element={<Characters />} />
@@ -86,10 +99,15 @@ const AuthenticatedApp = () => {
         <Route path="/empire" element={<Empire />} />
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/locations" element={<Locations />} />
+
+        {/* Music Vault and Beat Store */}
         <Route path="/soundtrack" element={<Soundtrack />} />
         <Route path="/beat-store" element={<BeatStore />} />
         <Route path="/beats" element={<BeatStore />} />
+        <Route path="/beats/success" element={<BeatLicenseSuccess />} />
+        <Route path="/my-licenses" element={<MyLicenses />} />
 
+        {/* Private Production Tools */}
         {import.meta.env.DEV && SceneCommand && (
           <Route
             path="/scene-command"
@@ -101,6 +119,7 @@ const AuthenticatedApp = () => {
           />
         )}
 
+        {/* Lore, Community and Education */}
         <Route path="/lore" element={<HiddenLore />} />
         <Route path="/notes" element={<ReaderNotes />} />
         <Route path="/community" element={<Community />} />
@@ -108,14 +127,27 @@ const AuthenticatedApp = () => {
         <Route path="/audiobook" element={<Audiobook />} />
         <Route path="/academy" element={<OwnershipAcademy />} />
         <Route path="/hd369" element={<HD369Doctrine />} />
+
+        {/* Trailer Room */}
         <Route path="/promos" element={<PromoVideos />} />
-        <Route path="/beats/success" element={<BeatLicenseSuccess />} />
-        <Route path="/my-licenses" element={<MyLicenses />} />
+
+        {/* Trilogy Book Library */}
         <Route path="/books" element={<Ebooks />} />
         <Route path="/books/success" element={<EbookSuccess />} />
         <Route path="/admin/ebooks" element={<ManageEbooks />} />
+
+        {/* Interactive Chronicles Gateway */}
+        <Route path="/interactive" element={<InteractiveHome />} />
+
       </Route>
 
+      {/* Full-Screen Interactive Experience */}
+      <Route
+        path="/interactive/episode-zero"
+        element={<EpisodeZero />}
+      />
+
+      {/* Page Not Found */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
