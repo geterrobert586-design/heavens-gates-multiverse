@@ -109,16 +109,14 @@ export default function Home() {
 
       {/* Command Portrait */}
       <section className="rounded-sm border border-primary/30 bg-card overflow-hidden gold-glow">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative bg-background overflow-hidden border-b lg:border-b-0 lg:border-r border-border/50">
-            <img
-              src="/images/home/hg-command-family-photo.jpg"
-              alt="Heavens Gates command portrait"
-              className="w-full h-full max-h-[620px] object-cover object-center"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr]">
+  <div className="relative flex items-center justify-center bg-background overflow-hidden border-b lg:border-b-0 lg:border-r border-border/50">
+    <img
+      src="/images/home/hg-command-family-photo.jpg"
+      alt="Heavens Gates command portrait"
+      className="block w-full h-auto object-contain object-center"
+    />
+  </div>
 
           <div className="p-6 md:p-8 space-y-4 flex flex-col justify-center">
             <p className="font-heading text-[10px] tracking-[0.35em] text-primary uppercase">

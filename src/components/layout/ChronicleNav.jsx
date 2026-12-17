@@ -26,6 +26,7 @@ import {
   Settings,
   Clapperboard,
   Gamepad2,
+  Headphones,
 } from "lucide-react";
 
 const navItems = [
@@ -39,6 +40,12 @@ const navItems = [
     path: "/books",
     label: "Anu Narrative",
     icon: Library,
+    color: "text-primary",
+  },
+  {
+    path: "/audiobook",
+    label: "Audiobooks",
+    icon: Headphones,
     color: "text-primary",
   },
   {
