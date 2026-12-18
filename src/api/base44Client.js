@@ -428,11 +428,70 @@ function seedBooksIfMissing() {
 
 function seedCharactersIfMissing() {
   const key = storageKey("Character");
+  const migrationKey = storageKey("Character:canonical-map-v1");
   const current = localStorage.getItem(key);
 
-  if (!current || current === "[]" || current === "null") {
-    localStorage.setItem(key, JSON.stringify(trilogyCharacters));
+  let records;
+
+  try {
+    records = JSON.parse(current || "[]") ?? [];
+  } catch {
+    return;
   }
+
+  if (!Array.isArray(records)) return;
+
+  if (records.length === 0) {
+    localStorage.setItem(key, JSON.stringify(trilogyCharacters));
+    localStorage.setItem(migrationKey, "1");
+    return;
+  }
+
+  if (localStorage.getItem(migrationKey) === "1") return;
+
+  const normalizeName = (name) =>
+    typeof name === "string"
+      ? name.trim().replace(/\s+/g, " ").toLowerCase()
+      : "";
+
+  const canonicalIds = new Set(
+    trilogyCharacters.map((character) => character.id)
+  );
+
+  const merged = [...records];
+
+  for (const canonical of trilogyCharacters) {
+    if (merged.some((record) =>
+      record?.id === canonical.id ||
+      record?.canonical_id === canonical.id
+    )) continue;
+
+    const names = new Set([normalizeName(canonical.name)]);
+
+    if (canonical.id === "char-rick-jefferson") {
+      names.add("rick jefferson");
+    }
+
+    const index = merged.findIndex((record) =>
+      typeof record?.id === "string" &&
+      !canonicalIds.has(record.id) &&
+      !record.canonical_id &&
+      names.has(normalizeName(record.name))
+    );
+
+    if (index === -1) {
+      merged.push(canonical);
+    } else {
+      merged[index] = {
+        ...canonical,
+        ...merged[index],
+        canonical_id: canonical.id
+      };
+    }
+  }
+
+  localStorage.setItem(key, JSON.stringify(merged));
+  localStorage.setItem(migrationKey, "1");
 }
 
 function readRecords(entityName) {

@@ -54,8 +54,8 @@ const characterOrderMap = Object.fromEntries(
 
 function sortCharacters(characters) {
   return [...characters].sort((a, b) => {
-    const aOrder = characterOrderMap[a.id] ?? 999;
-    const bOrder = characterOrderMap[b.id] ?? 999;
+    const aOrder = characterOrderMap[a.canonical_id || a.id] ?? 999;
+    const bOrder = characterOrderMap[b.canonical_id || b.id] ?? 999;
 
     if (aOrder !== bOrder) return aOrder - bOrder;
 
@@ -268,7 +268,17 @@ export default function Bloodlines() {
   );
 
   const characterMap = useMemo(() => {
-    return Object.fromEntries(sortedCharacters.map((char) => [char.id, char]));
+    const map = Object.fromEntries(
+      sortedCharacters.map((char) => [char.id, char])
+    );
+
+    for (const char of sortedCharacters) {
+      if (char.canonical_id && !Object.hasOwn(map, char.canonical_id)) {
+        map[char.canonical_id] = char;
+      }
+    }
+
+    return map;
   }, [sortedCharacters]);
 
   const selectedCharacter = selectedId ? characterMap[selectedId] : null;

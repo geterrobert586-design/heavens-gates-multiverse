@@ -80,8 +80,8 @@ const characterOrderMap = Object.fromEntries(
 
 function sortCharactersByVaultOrder(characters) {
   return [...characters].sort((a, b) => {
-    const aOrder = characterOrderMap[a.id] ?? 999;
-    const bOrder = characterOrderMap[b.id] ?? 999;
+    const aOrder = characterOrderMap[a.canonical_id || a.id] ?? 999;
+    const bOrder = characterOrderMap[b.canonical_id || b.id] ?? 999;
 
     if (aOrder !== bOrder) return aOrder - bOrder;
 
