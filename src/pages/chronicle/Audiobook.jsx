@@ -10,7 +10,7 @@ const mediaRoot = `${import.meta.env.BASE_URL}audiobooks/book-one`;
 const allTracks = books.flatMap(book => book.chapters.map(chapter => {
   const illustrated = book.number === 1 && chapter.number >= 1 && chapter.number <= 14;
   const name = `Chapter-${String(chapter.number).padStart(2, "0")}`;
-  return { ...chapter, book, audioUrl: illustrated ? `${mediaRoot}/audio/${name}.mp3?v=authors-voice-v1` : chapter.audioUrl,
+  return { ...chapter, book, audioUrl: illustrated ? `${mediaRoot}/audio/${name}.mp3?v=signature-v1` : chapter.audioUrl,
     artwork: illustrated ? `${mediaRoot}/artwork/${name}.jpg` : book.cover, illustrated, fileName: `${name}.mp3` };
 }));
 function clock(value) {
@@ -184,7 +184,16 @@ export default function Audiobook() {
               <button className={button} onClick={() => skipSeconds(-15)}>−15 sec</button>
               <button className={button} onClick={() => skipSeconds(15)}>+15 sec</button>
               {track.illustrated && <a className={button} href={track.audioUrl} download={track.fileName}>Download chapter MP3</a>}
-              {track.illustrated && <a className={button} href={`${mediaRoot}/The-Known-Beginning-Illustrated.zip?v=authors-voice-v1`} download="The-Known-Beginning-Authors-Voice.zip">Download Author's Voice Edition (ZIP)</a>}
+              {track.illustrated && (
+                <button
+                  type="button"
+                  className={button}
+                  disabled
+                  title="Complete audiobook downloads require approved access."
+                >
+                  Download Author&apos;s Voice Edition (ZIP) — Access Required
+                </button>
+              )}
             </div>
           </>
         ) : (
